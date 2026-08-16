@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/microservices-nats-lab/src",
+  "compilerOptions": {
+    "builder": "swc",
+    "typeCheck": true,
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/microservices-nats-lab/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/microservices-nats-lab",
+  "projects": {
+    "api-gateway": {
+      "type": "application",
+      "root": "apps/api-gateway",
+      "entryFile": "main",
+      "sourceRoot": "apps/api-gateway/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
+      }
+    },
+    "barber-service": {
+      "type": "application",
+      "root": "apps/barber-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/barber-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/barber-service/tsconfig.app.json"
+      }
+    },
+    "booking-service": {
+      "type": "application",
+      "root": "apps/booking-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/booking-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/booking-service/tsconfig.app.json"
+      }
+    },
+    "contracts": {
+      "type": "library",
+      "root": "libs/contracts",
+      "entryFile": "index",
+      "sourceRoot": "libs/contracts/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/contracts/tsconfig.lib.json"
+      }
+    },
+    "microservices-nats-lab": {
+      "type": "application",
+      "root": "apps/microservices-nats-lab",
+      "entryFile": "main",
+      "sourceRoot": "apps/microservices-nats-lab/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/microservices-nats-lab/tsconfig.app.json"
+      }
+    },
+    "notification-service": {
+      "type": "application",
+      "root": "apps/notification-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/notification-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/notification-service/tsconfig.app.json"
+      }
+    }
+  }
+}

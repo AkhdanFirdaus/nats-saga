@@ -1,0 +1,52 @@
+services:
+  nats:
+    image: nats:latest
+    container_name: microservices-lab-nats
+    command:
+      - "-m"
+      - "8222"
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    restart: unless-stopped
+
+  barber-db:
+    image: postgres:17
+    container_name: microservices-lab-barber-db
+    environment:
+      POSTGRES_USER: barber
+      POSTGRES_PASSWORD: barber
+      POSTGRES_DB: barber
+    ports:
+      - "5434:5432"
+    volumes:
+      - barber_data:/var/lib/postgresql/data
+
+  booking-db:
+    image: postgres:17
+    container_name: microservices-lab-booking-db
+    environment:
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: booking
+      POSTGRES_DB: booking
+    ports:
+      - "5435:5432"
+    volumes:
+      - booking_data:/var/lib/postgresql/data
+
+  payment-db:
+    image: postgres:17
+    container_name: microservices-lab-payment-db
+    environment:
+      POSTGRES_USER: payment
+      POSTGRES_PASSWORD: payment
+      POSTGRES_DB: payment
+    ports:
+      - "5436:5432"
+    volumes:
+      - payment_data:/var/lib/postgresql/data
+
+volumes:
+  barber_data:
+  booking_data:
+  payment_data:
